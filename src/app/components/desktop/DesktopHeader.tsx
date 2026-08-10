@@ -1,0 +1,380 @@
+import React, { useState } from "react";
+import {
+  ShoppingBag,
+  MapPin,
+  Search,
+  User,
+  Clock,
+  Sparkles,
+  ChevronDown,
+  X,
+} from "lucide-react";
+import { useApp } from "../../context/AppContext";
+
+export function DesktopHeader() {
+  const {
+    profile,
+    cartCount,
+    cartTotal,
+    setIsCartDrawerOpen,
+    activeScreen,
+    setActiveScreen,
+    searchQuery,
+    setSearchQuery,
+    isAddressModalOpen,
+    setIsAddressModalOpen,
+  } = useApp();
+
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  return (
+    <header
+      style={{
+        position: "sticky",
+        top: 0,
+        zIndex: 100,
+        background: "rgba(253, 250, 244, 0.94)",
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
+        borderBottom: "1px solid rgba(28, 28, 28, 0.08)",
+        fontFamily: "'Outfit', sans-serif",
+      }}
+    >
+      {/* Top micro announcement bar */}
+      <div
+        style={{
+          background: "#1C1C1C",
+          color: "white",
+          padding: "6px 24px",
+          fontSize: 12,
+          fontWeight: 500,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span style={{ color: "#FFB800" }}>★</span>
+          <span>Entrega rápida em até 30 min em toda a capital de SP</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <span>🌿 Ingredientes 100% Agroflorestais & Nativos</span>
+          <span style={{ color: "rgba(255,255,255,0.4)" }}>|</span>
+          <span>🛵 Frete Grátis acima de R$ 60</span>
+        </div>
+      </div>
+
+      {/* Main navigation container */}
+      <div
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          padding: "14px 28px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 20,
+        }}
+      >
+        {/* Left: Brand logo */}
+        <div
+          onClick={() => setActiveScreen("home")}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            cursor: "pointer",
+            userSelect: "none",
+          }}
+        >
+          <div
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 14,
+              background: "#E91E8C",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxShadow: "0 8px 24px rgba(233, 30, 140, 0.3)",
+            }}
+          >
+            <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
+              <path d="M12 30 Q22 19 32 30 L28 42 Q22 47 16 42Z" fill="white" />
+              <circle cx="22" cy="21" r="9" fill="white" opacity="0.95" />
+              <circle cx="16" cy="25" r="5.5" fill="white" opacity="0.72" />
+              <circle cx="28" cy="25" r="5.5" fill="white" opacity="0.72" />
+              <circle cx="22" cy="14" r="4" fill="white" opacity="0.55" />
+            </svg>
+          </div>
+          <div>
+            <span
+              style={{
+                fontFamily: "'Bricolage Grotesque', sans-serif",
+                fontSize: 28,
+                fontWeight: 800,
+                letterSpacing: "-1.5px",
+                color: "#1C1C1C",
+                lineHeight: 1,
+                display: "block",
+              }}
+            >
+              MIMO
+            </span>
+            <span
+              style={{
+                fontSize: 10,
+                letterSpacing: "3px",
+                textTransform: "uppercase",
+                fontWeight: 600,
+                color: "#8B7D6B",
+                display: "block",
+                marginTop: 2,
+              }}
+            >
+              Sorveteria Artesanal
+            </span>
+          </div>
+        </div>
+
+        {/* Center: Navigation Links */}
+        <nav
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+          }}
+        >
+          <button
+            onClick={() => setActiveScreen("home")}
+            style={{
+              padding: "8px 16px",
+              borderRadius: 20,
+              background: activeScreen === "home" ? "#1C1C1C" : "transparent",
+              color: activeScreen === "home" ? "white" : "#1C1C1C",
+              border: "none",
+              cursor: "pointer",
+              fontSize: 14,
+              fontWeight: 600,
+              transition: "all 0.2s ease",
+            }}
+          >
+            Cardápio & Sabores
+          </button>
+          <button
+            onClick={() => setActiveScreen("story")}
+            style={{
+              padding: "8px 16px",
+              borderRadius: 20,
+              background: activeScreen === "story" ? "#1C1C1C" : "transparent",
+              color: activeScreen === "story" ? "white" : "#1C1C1C",
+              border: "none",
+              cursor: "pointer",
+              fontSize: 14,
+              fontWeight: 600,
+              transition: "all 0.2s ease",
+            }}
+          >
+            Nossa História & Origem
+          </button>
+          <button
+            onClick={() => setActiveScreen("tracking")}
+            style={{
+              padding: "8px 16px",
+              borderRadius: 20,
+              background: activeScreen === "tracking" ? "#1C1C1C" : "transparent",
+              color: activeScreen === "tracking" ? "white" : "#1C1C1C",
+              border: "none",
+              cursor: "pointer",
+              fontSize: 14,
+              fontWeight: 600,
+              transition: "all 0.2s ease",
+            }}
+          >
+            Rastrear Pedido
+          </button>
+        </nav>
+
+        {/* Right side: Address selector, Search, Profile, Cart */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+          }}
+        >
+          {/* Address pill */}
+          <button
+            onClick={() => setIsAddressModalOpen(true)}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "8px 14px",
+              borderRadius: 20,
+              background: "#F0EBE3",
+              border: "1px solid rgba(28,28,28,0.06)",
+              cursor: "pointer",
+              fontSize: 13,
+              color: "#1C1C1C",
+              fontWeight: 500,
+              transition: "all 0.2s ease",
+            }}
+          >
+            <MapPin size={15} color="#E91E8C" />
+            <span>
+              <strong>{profile.neighborhood}</strong>, {profile.city}
+            </span>
+            <span
+              style={{
+                fontSize: 11,
+                color: "#2DC653",
+                fontWeight: 700,
+                background: "rgba(45,198,83,0.12)",
+                padding: "2px 6px",
+                borderRadius: 10,
+              }}
+            >
+              ~25 min
+            </span>
+            <ChevronDown size={14} color="#8B7D6B" />
+          </button>
+
+          {/* Search Bar */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              background: "#F0EBE3",
+              borderRadius: 20,
+              padding: "6px 14px",
+              width: searchOpen ? 220 : 160,
+              transition: "width 0.25s ease",
+            }}
+          >
+            <Search size={15} color="#8B7D6B" />
+            <input
+              type="text"
+              placeholder="Buscar sabor..."
+              value={searchQuery}
+              onFocus={() => setSearchOpen(true)}
+              onBlur={() => !searchQuery && setSearchOpen(false)}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              style={{
+                background: "transparent",
+                border: "none",
+                outline: "none",
+                fontSize: 13,
+                color: "#1C1C1C",
+                paddingLeft: 8,
+                width: "100%",
+                fontFamily: "'Outfit', sans-serif",
+              }}
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  padding: 0,
+                  display: "flex",
+                }}
+              >
+                <X size={13} color="#8B7D6B" />
+              </button>
+            )}
+          </div>
+
+          {/* Profile button */}
+          <button
+            onClick={() => setActiveScreen("profile")}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "6px 12px 6px 6px",
+              borderRadius: 22,
+              background: activeScreen === "profile" ? "#1C1C1C" : "#F0EBE3",
+              color: activeScreen === "profile" ? "white" : "#1C1C1C",
+              border: "none",
+              cursor: "pointer",
+              fontSize: 13,
+              fontWeight: 600,
+              transition: "all 0.2s ease",
+            }}
+          >
+            <div
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 16,
+                background: "#E91E8C",
+                color: "white",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: "'Bricolage Grotesque', sans-serif",
+                fontSize: 13,
+                fontWeight: 800,
+              }}
+            >
+              {profile.name
+                .split(" ")
+                .slice(0, 2)
+                .map((n) => n[0])
+                .join("")
+                .toUpperCase()}
+            </div>
+            <span>{profile.name.split(" ")[0]}</span>
+          </button>
+
+          {/* Cart Button with slide-over trigger */}
+          <button
+            onClick={() => setIsCartDrawerOpen(true)}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "9px 18px",
+              borderRadius: 22,
+              background: "#1C1C1C",
+              color: "white",
+              border: "none",
+              cursor: "pointer",
+              fontSize: 14,
+              fontWeight: 700,
+              boxShadow: "0 8px 24px rgba(28,28,28,0.25)",
+              transition: "all 0.2s ease",
+            }}
+          >
+            <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
+              <ShoppingBag size={17} color="white" />
+              {cartCount > 0 && (
+                <span
+                  style={{
+                    position: "absolute",
+                    top: -8,
+                    right: -9,
+                    background: "#E91E8C",
+                    color: "white",
+                    fontSize: 10,
+                    fontWeight: 800,
+                    borderRadius: 10,
+                    padding: "1px 6px",
+                    lineHeight: "14px",
+                    boxShadow: "0 2px 6px rgba(233,30,140,0.5)",
+                  }}
+                >
+                  {cartCount}
+                </span>
+              )}
+            </div>
+            <span>R$ {cartTotal}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
