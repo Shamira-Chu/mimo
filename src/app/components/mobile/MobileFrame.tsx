@@ -47,7 +47,7 @@ export function MobileFrame() {
         height: "100vh",
         position: "relative",
         overflow: "hidden",
-        background: "#FDFAF4",
+        background: "var(--background)",
       }}
     >
       {/* Mobile Screens */}

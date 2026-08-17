@@ -87,13 +87,14 @@ interface AppContextType {
   dietaryFilter: DietaryTag | null;
   setDietaryFilter: (tag: DietaryTag | null) => void;
   filteredFlavors: Flavor[];
+  isDarkMode: boolean;
+  toggleDarkMode: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [flavors] = useState<Flavor[]>(FLAVORS);
-  const [cart, setCart] = useState<CartItem[]>([]);
   const [selectedFlavor, setSelectedFlavor] = useState<Flavor>(FLAVORS[0]);
   const [isFlavorModalOpen, setIsFlavorModalOpen] = useState(false);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
@@ -104,12 +105,76 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     typeof window !== "undefined" ? window.innerWidth < 880 : false
   );
 
-  const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
-  const [orderHistory, setOrderHistory] = useState<Order[]>(INITIAL_HISTORY);
+  // storageMode: LocalStorage state persistence
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem("mimo_cart");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [profile, setProfile] = useState<UserProfile>(() => {
+    try {
+      const saved = localStorage.getItem("mimo_profile");
+      return saved ? JSON.parse(saved) : DEFAULT_PROFILE;
+    } catch {
+      return DEFAULT_PROFILE;
+    }
+  });
+
+  const [orderHistory, setOrderHistory] = useState<Order[]>(() => {
+    try {
+      const saved = localStorage.getItem("mimo_orderHistory");
+      return saved ? JSON.parse(saved) : INITIAL_HISTORY;
+    } catch {
+      return INITIAL_HISTORY;
+    }
+  });
+
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem("mimo_darkMode");
+      if (saved !== null) {
+        return saved === "true";
+      }
+      return typeof window !== "undefined"
+        ? window.matchMedia("(prefers-color-scheme: dark)").matches
+        : false;
+    } catch {
+      return false;
+    }
+  });
+
   const [lastOrder, setLastOrder] = useState<Order | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<Category>("todos");
   const [dietaryFilter, setDietaryFilter] = useState<DietaryTag | null>(null);
+
+  // Sync to LocalStorage (storageMode)
+  useEffect(() => {
+    localStorage.setItem("mimo_cart", JSON.stringify(cart));
+  }, [cart]);
+
+  useEffect(() => {
+    localStorage.setItem("mimo_profile", JSON.stringify(profile));
+  }, [profile]);
+
+  useEffect(() => {
+    localStorage.setItem("mimo_orderHistory", JSON.stringify(orderHistory));
+  }, [orderHistory]);
+
+  useEffect(() => {
+    localStorage.setItem("mimo_darkMode", String(isDarkMode));
+    if (isDarkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [isDarkMode]);
+
+  const toggleDarkMode = () => setIsDarkMode((prev) => !prev);
 
   // Responsive Breakpoint Detection (880px)
   useEffect(() => {
@@ -261,6 +326,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         dietaryFilter,
         setDietaryFilter,
         filteredFlavors,
+        isDarkMode,
+        toggleDarkMode,
       }}
     >
       {children}

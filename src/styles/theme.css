@@ -76,6 +76,62 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
+
+  /* Override inline background colors for dark mode */
+  & [style*="background: #FDFAF4" i],
+  & [style*="background-color: #FDFAF4" i],
+  & [style*="background: #FDFAF4;" i],
+  & [style*="background-color: #FDFAF4;" i] {
+    background: var(--background) !important;
+    background-color: var(--background) !important;
+  }
+
+  & [style*="background: white" i],
+  & [style*="background: #ffffff" i],
+  & [style*="background: #fff" i],
+  & [style*="background-color: white" i],
+  & [style*="background-color: #ffffff" i],
+  & [style*="background-color: #fff" i],
+  & [style*="background: #ffffff;" i],
+  & [style*="background-color: #ffffff;" i] {
+    background: var(--card) !important;
+    background-color: var(--card) !important;
+  }
+
+  & [style*="background: #F0EBE3" i],
+  & [style*="background-color: #F0EBE3" i],
+  & [style*="background: #F0EBE3;" i],
+  & [style*="background-color: #F0EBE3;" i] {
+    background: var(--muted) !important;
+    background-color: var(--muted) !important;
+  }
+
+  & [style*="background: #1C1C1C" i],
+  & [style*="background-color: #1C1C1C" i],
+  & [style*="background: #1C1C1C;" i],
+  & [style*="background-color: #1C1C1C;" i] {
+    background: var(--foreground) !important;
+    background-color: var(--foreground) !important;
+    color: var(--background) !important;
+  }
+
+  /* Override inline text and border colors */
+  & [style*="color: #1C1C1C" i],
+  & [style*="color: #1C1C1C;" i] {
+    color: var(--foreground) !important;
+  }
+
+  & [style*="color: #8B7D6B" i],
+  & [style*="color: #8B7D6B;" i] {
+    color: var(--muted-foreground) !important;
+  }
+
+  & [style*="border: 1px solid rgba(28,28,28,0.06)" i],
+  & [style*="border: 1px solid rgba(28, 28, 28, 0.06)" i],
+  & [style*="border: 1px solid rgba(28,28,28,0.08)" i],
+  & [style*="border: 1px solid rgba(28, 28, 28, 0.08)" i] {
+    border: 1px solid var(--border) !important;
+  }
 }
 
 @theme inline {

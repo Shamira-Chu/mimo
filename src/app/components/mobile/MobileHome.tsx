@@ -1,7 +1,8 @@
 import React from "react";
-import { Search, ShoppingBag, MapPin, Plus } from "lucide-react";
+import { Search, ShoppingBag, MapPin, Plus, Sun, Moon } from "lucide-react";
 import { Category, Flavor, UserProfile } from "../../data/types";
 import { ILLUSTRATIONS } from "../../data/flavors";
+import { useApp } from "../../context/AppContext";
 
 export function MobileHome({
   flavors,
@@ -26,6 +27,7 @@ export function MobileHome({
   profile: UserProfile;
   onOpenProfile: () => void;
 }) {
+  const { isDarkMode, toggleDarkMode } = useApp();
   const categories: { id: Category; label: string }[] = [
     { id: "todos", label: "Todos" },
     { id: "frutas", label: "Frutas" },
@@ -36,7 +38,7 @@ export function MobileHome({
   return (
     <div
       className="absolute inset-0 flex flex-col"
-      style={{ background: "#FDFAF4", fontFamily: "'Outfit', sans-serif" }}
+      style={{ background: "var(--background)", fontFamily: "'Outfit', sans-serif" }}
     >
       <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "none" }}>
         {/* Top bar */}
@@ -63,6 +65,23 @@ export function MobileHome({
             </h2>
           </div>
           <div className="flex items-center gap-2" style={{ marginTop: 4 }}>
+            {/* Dark Mode Toggle */}
+            <button
+              onClick={toggleDarkMode}
+              className="flex items-center justify-center"
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                background: "var(--muted)",
+                color: "var(--foreground)",
+                border: "none",
+                cursor: "pointer",
+              }}
+            >
+              {isDarkMode ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+
             {/* Profile avatar */}
             <button
               onClick={onOpenProfile}

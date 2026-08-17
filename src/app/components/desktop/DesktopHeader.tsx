@@ -8,6 +8,8 @@ import {
   Sparkles,
   ChevronDown,
   X,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 
@@ -23,6 +25,8 @@ export function DesktopHeader() {
     setSearchQuery,
     isAddressModalOpen,
     setIsAddressModalOpen,
+    isDarkMode,
+    toggleDarkMode,
   } = useApp();
 
   const [searchOpen, setSearchOpen] = useState(false);
@@ -33,18 +37,18 @@ export function DesktopHeader() {
         position: "sticky",
         top: 0,
         zIndex: 100,
-        background: "rgba(253, 250, 244, 0.94)",
+        background: "var(--background)",
         backdropFilter: "blur(16px)",
         WebkitBackdropFilter: "blur(16px)",
-        borderBottom: "1px solid rgba(28, 28, 28, 0.08)",
+        borderBottom: "1px solid var(--border)",
         fontFamily: "'Outfit', sans-serif",
       }}
     >
       {/* Top micro announcement bar */}
       <div
         style={{
-          background: "#1C1C1C",
-          color: "white",
+          background: "var(--foreground)",
+          color: "var(--background)",
           padding: "6px 24px",
           fontSize: 12,
           fontWeight: 500,
@@ -115,7 +119,7 @@ export function DesktopHeader() {
                 fontSize: 28,
                 fontWeight: 800,
                 letterSpacing: "-1.5px",
-                color: "#1C1C1C",
+                color: "var(--foreground)",
                 lineHeight: 1,
                 display: "block",
               }}
@@ -128,7 +132,7 @@ export function DesktopHeader() {
                 letterSpacing: "3px",
                 textTransform: "uppercase",
                 fontWeight: 600,
-                color: "#8B7D6B",
+                color: "var(--muted-foreground)",
                 display: "block",
                 marginTop: 2,
               }}
@@ -151,8 +155,8 @@ export function DesktopHeader() {
             style={{
               padding: "8px 16px",
               borderRadius: 20,
-              background: activeScreen === "home" ? "#1C1C1C" : "transparent",
-              color: activeScreen === "home" ? "white" : "#1C1C1C",
+              background: activeScreen === "home" ? "var(--foreground)" : "transparent",
+              color: activeScreen === "home" ? "var(--background)" : "var(--foreground)",
               border: "none",
               cursor: "pointer",
               fontSize: 14,
@@ -167,8 +171,8 @@ export function DesktopHeader() {
             style={{
               padding: "8px 16px",
               borderRadius: 20,
-              background: activeScreen === "story" ? "#1C1C1C" : "transparent",
-              color: activeScreen === "story" ? "white" : "#1C1C1C",
+              background: activeScreen === "story" ? "var(--foreground)" : "transparent",
+              color: activeScreen === "story" ? "var(--background)" : "var(--foreground)",
               border: "none",
               cursor: "pointer",
               fontSize: 14,
@@ -183,8 +187,8 @@ export function DesktopHeader() {
             style={{
               padding: "8px 16px",
               borderRadius: 20,
-              background: activeScreen === "tracking" ? "#1C1C1C" : "transparent",
-              color: activeScreen === "tracking" ? "white" : "#1C1C1C",
+              background: activeScreen === "tracking" ? "var(--foreground)" : "transparent",
+              color: activeScreen === "tracking" ? "var(--background)" : "var(--foreground)",
               border: "none",
               cursor: "pointer",
               fontSize: 14,
@@ -213,11 +217,11 @@ export function DesktopHeader() {
               gap: 8,
               padding: "8px 14px",
               borderRadius: 20,
-              background: "#F0EBE3",
-              border: "1px solid rgba(28,28,28,0.06)",
+              background: "var(--muted)",
+              border: "1px solid var(--border)",
               cursor: "pointer",
               fontSize: 13,
-              color: "#1C1C1C",
+              color: "var(--foreground)",
               fontWeight: 500,
               transition: "all 0.2s ease",
             }}
@@ -238,7 +242,7 @@ export function DesktopHeader() {
             >
               ~25 min
             </span>
-            <ChevronDown size={14} color="#8B7D6B" />
+            <ChevronDown size={14} color="var(--muted-foreground)" />
           </button>
 
           {/* Search Bar */}
@@ -246,14 +250,14 @@ export function DesktopHeader() {
             style={{
               display: "flex",
               alignItems: "center",
-              background: "#F0EBE3",
+              background: "var(--muted)",
               borderRadius: 20,
               padding: "6px 14px",
               width: searchOpen ? 220 : 160,
               transition: "width 0.25s ease",
             }}
           >
-            <Search size={15} color="#8B7D6B" />
+            <Search size={15} color="var(--muted-foreground)" />
             <input
               type="text"
               placeholder="Buscar sabor..."
@@ -266,7 +270,7 @@ export function DesktopHeader() {
                 border: "none",
                 outline: "none",
                 fontSize: 13,
-                color: "#1C1C1C",
+                color: "var(--foreground)",
                 paddingLeft: 8,
                 width: "100%",
                 fontFamily: "'Outfit', sans-serif",
@@ -283,28 +287,51 @@ export function DesktopHeader() {
                   display: "flex",
                 }}
               >
-                <X size={13} color="#8B7D6B" />
+                <X size={13} color="var(--muted-foreground)" />
               </button>
             )}
           </div>
 
-          {/* Profile button */}
+          {/* Dark Mode Toggle */}
+          <button
+            onClick={toggleDarkMode}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 38,
+              height: 38,
+              borderRadius: 19,
+              background: "var(--muted)",
+              color: "var(--foreground)",
+              border: "none",
+              cursor: "pointer",
+              transition: "all 0.2s ease",
+              padding: 0,
+            }}
+            title={isDarkMode ? "Modo Claro" : "Modo Escuro"}
+          >
+            {isDarkMode ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+
+          {/* Profile button - Only Avatar */}
           <button
             onClick={() => setActiveScreen("profile")}
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 8,
-              padding: "6px 12px 6px 6px",
-              borderRadius: 22,
-              background: activeScreen === "profile" ? "#1C1C1C" : "#F0EBE3",
-              color: activeScreen === "profile" ? "white" : "#1C1C1C",
+              justifyContent: "center",
+              width: 38,
+              height: 38,
+              borderRadius: 19,
+              background: activeScreen === "profile" ? "var(--foreground)" : "var(--muted)",
+              color: activeScreen === "profile" ? "var(--background)" : "var(--foreground)",
               border: "none",
               cursor: "pointer",
-              fontSize: 13,
-              fontWeight: 600,
               transition: "all 0.2s ease",
+              padding: 0,
             }}
+            title="Meu Perfil"
           >
             <div
               style={{
@@ -328,7 +355,6 @@ export function DesktopHeader() {
                 .join("")
                 .toUpperCase()}
             </div>
-            <span>{profile.name.split(" ")[0]}</span>
           </button>
 
           {/* Cart Button with slide-over trigger */}
@@ -340,8 +366,8 @@ export function DesktopHeader() {
               gap: 10,
               padding: "9px 18px",
               borderRadius: 22,
-              background: "#1C1C1C",
-              color: "white",
+              background: "var(--foreground)",
+              color: "var(--background)",
               border: "none",
               cursor: "pointer",
               fontSize: 14,
@@ -351,7 +377,7 @@ export function DesktopHeader() {
             }}
           >
             <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
-              <ShoppingBag size={17} color="white" />
+              <ShoppingBag size={17} color="var(--background)" />
               {cartCount > 0 && (
                 <span
                   style={{

@@ -19,8 +19,8 @@ export function DesktopLayout() {
     <div
       style={{
         minHeight: "100vh",
-        background: "#FDFAF4",
-        color: "#1C1C1C",
+        background: "var(--background)",
+        color: "var(--foreground)",
         display: "flex",
         flexDirection: "column",
         position: "relative",
