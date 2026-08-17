@@ -9,7 +9,6 @@ import {
   CartItem,
   UserProfile,
   Order,
-  ViewMode,
 } from "../data/types";
 import { FLAVORS, PORTION_OPTIONS } from "../data/flavors";
 
@@ -74,8 +73,6 @@ interface AppContextType {
   activeScreen: Screen;
   setActiveScreen: (screen: Screen) => void;
   isMobileViewport: boolean;
-  viewMode: ViewMode;
-  setViewMode: (mode: ViewMode) => void;
   effectiveView: "desktop" | "mobile";
   profile: UserProfile;
   setProfile: React.Dispatch<React.SetStateAction<UserProfile>>;
@@ -106,7 +103,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [isMobileViewport, setIsMobileViewport] = useState(
     typeof window !== "undefined" ? window.innerWidth < 880 : false
   );
-  const [viewMode, setViewMode] = useState<ViewMode>("auto");
+
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [orderHistory, setOrderHistory] = useState<Order[]>(INITIAL_HISTORY);
   const [lastOrder, setLastOrder] = useState<Order | null>(null);
@@ -124,8 +121,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const effectiveView: "desktop" | "mobile" =
-    viewMode === "auto" ? (isMobileViewport ? "mobile" : "desktop") : viewMode;
+  const effectiveView: "desktop" | "mobile" = isMobileViewport ? "mobile" : "desktop";
 
   // Calculations
   const cartCount = cart.reduce((acc, item) => acc + item.qty, 0);
@@ -251,8 +247,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         activeScreen,
         setActiveScreen,
         isMobileViewport,
-        viewMode,
-        setViewMode,
         effectiveView,
         profile,
         setProfile,

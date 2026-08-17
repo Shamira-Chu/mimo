@@ -3,18 +3,14 @@ import { Toaster } from "sonner";
 import { AppProvider, useApp } from "./context/AppContext";
 import { DesktopLayout } from "./components/desktop/DesktopLayout";
 import { MobileFrame } from "./components/mobile/MobileFrame";
-import { DeviceModeBar } from "./components/common/DeviceModeBar";
 
 function AppContent() {
   const { effectiveView } = useApp();
 
   return (
     <div style={{ minHeight: "100vh", position: "relative" }}>
-      {/* Breakpoint / ViewMode driven: Desktop Web vs Mobile App */}
+      {/* Breakpoint driven: Desktop Web vs Mobile App */}
       {effectiveView === "mobile" ? <MobileFrame /> : <DesktopLayout />}
-
-      {/* Floating Mode Switcher (Desktop / Mobile / Auto) */}
-      <DeviceModeBar />
 
       {/* Global Notifications */}
       <Toaster

@@ -4,7 +4,6 @@ export type Category = "todos" | "frutas" | "especiais" | "cremes";
 
 export type DietaryTag = "vegano" | "sem-lactose" | "organico" | "sem-gluten" | "artesanal";
 
-export type ViewMode = "auto" | "desktop" | "mobile";
 
 export type PortionSize = "copinho" | "casquinha" | "pote-500" | "pote-1000";
 
