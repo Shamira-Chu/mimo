@@ -26,22 +26,8 @@ Aplicação interativa e moderna de e-commerce e catálogo para a sorveteria e g
 
 - **React 18** + **TypeScript**
 - **Vite**
-- **Vanilla CSS & Variáveis Nativas de CSS** (estilização customizada sem Tailwind)
+- **Vanilla CSS & Variáveis Nativas de CSS** 
 - **Lucide React** (Ícones)
 - **Sonner** (Notificações e Toasts)
 
 ---
-
-## 🚀 Como Executar o Projeto
-
-1. Instale as dependências:
-   ```bash
-   npm install
-   ```
-
-2. Execute o servidor de desenvolvimento:
-   ```bash
-   npm run dev
-   ```
-
-3. Abra o navegador em `http://localhost:5173`.
