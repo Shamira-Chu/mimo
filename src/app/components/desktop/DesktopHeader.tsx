@@ -67,9 +67,10 @@ export function DesktopHeader() {
       {/* Main navigation container */}
       <div
         style={{
-          maxWidth: 1280,
+          width: "80%",
+          maxWidth: "100%",
           margin: "0 auto",
-          padding: "14px 28px",
+          padding: "14px 0",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
