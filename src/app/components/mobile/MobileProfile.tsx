@@ -73,8 +73,12 @@ export function MobileProfile({
     </p>
   );
 
-  const formatDate = (d: Date) =>
-    d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+  const formatDate = (d: any) => {
+    const dateObj = typeof d === "string" ? new Date(d) : d;
+    return dateObj instanceof Date && !isNaN(dateObj.getTime())
+      ? dateObj.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })
+      : "";
+  };
 
   return (
     <div

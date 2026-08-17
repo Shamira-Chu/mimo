@@ -109,6 +109,15 @@
     background-color: var(--muted) !important;
   }
 
+  & [style*="background: #F5EFE6" i]:not(.flavor-card):not(.featured-showcase-card):not(.flavor-card *):not(.featured-showcase-card *),
+  & [style*="background-color: #F5EFE6" i]:not(.flavor-card):not(.featured-showcase-card):not(.flavor-card *):not(.featured-showcase-card *),
+  & [style*="background: #F5EFE6;" i]:not(.flavor-card):not(.featured-showcase-card):not(.flavor-card *):not(.featured-showcase-card *),
+  & [style*="background-color: #F5EFE6;" i]:not(.flavor-card):not(.featured-showcase-card):not(.flavor-card *):not(.featured-showcase-card *),
+  & [style*="rgb(245, 239, 230)" i]:not(.flavor-card):not(.featured-showcase-card):not(.flavor-card *):not(.featured-showcase-card *) {
+    background: var(--muted) !important;
+    background-color: var(--muted) !important;
+  }
+
   & [style*="background: #FFF8E1" i]:not(.flavor-card):not(.featured-showcase-card):not(.flavor-card *):not(.featured-showcase-card *),
   & [style*="background-color: #FFF8E1" i]:not(.flavor-card):not(.featured-showcase-card):not(.flavor-card *):not(.featured-showcase-card *),
   & [style*="rgb(255, 248, 225)" i]:not(.flavor-card):not(.featured-showcase-card):not(.flavor-card *):not(.featured-showcase-card *) {

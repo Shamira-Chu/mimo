@@ -393,11 +393,14 @@ export function DesktopProfile() {
 
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {orderHistory.map((order) => {
-              const dateStr = order.date.toLocaleDateString("pt-BR", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-              });
+              const dateObj = typeof order.date === "string" ? new Date(order.date) : order.date;
+              const dateStr = dateObj instanceof Date && !isNaN(dateObj.getTime())
+                ? dateObj.toLocaleDateString("pt-BR", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })
+                : "";
 
               return (
                 <div
