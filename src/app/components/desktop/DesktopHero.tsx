@@ -23,7 +23,7 @@ export function DesktopHero() {
       style={{
         position: "relative",
         overflow: "hidden",
-        background: "linear-gradient(180deg, #FDFAF4 0%, #F5EFE6 100%)",
+        background: "linear-gradient(180deg, var(--background) 0%, var(--muted) 100%)",
         padding: "48px 28px 72px",
         fontFamily: "'Outfit', sans-serif",
       }}
@@ -76,12 +76,12 @@ export function DesktopHero() {
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              background: "#FFF",
+              background: "var(--card)",
               padding: "6px 14px",
               borderRadius: 20,
               boxShadow: "0 4px 16px rgba(0,0,0,0.06)",
               marginBottom: 20,
-              border: "1px solid rgba(28,28,28,0.06)",
+              border: "1px solid var(--border)",
             }}
           >
             <span
@@ -92,10 +92,10 @@ export function DesktopHero() {
                 background: "#E91E8C",
               }}
             />
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#1C1C1C" }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: "var(--foreground)" }}>
               Sorveteria Artesanal Brasileira
             </span>
-            <span style={{ fontSize: 12, color: "#8B7D6B" }}>· Feito diariamente em SP</span>
+            <span style={{ fontSize: 12, color: "var(--muted-foreground)" }}>· Feito diariamente em SP</span>
           </div>
 
           {/* Main Title */}
@@ -104,7 +104,7 @@ export function DesktopHero() {
               fontFamily: "'Bricolage Grotesque', sans-serif",
               fontSize: 56,
               fontWeight: 800,
-              color: "#1C1C1C",
+              color: "var(--foreground)",
               lineHeight: 1.06,
               letterSpacing: "-2px",
               marginBottom: 20,
@@ -128,7 +128,7 @@ export function DesktopHero() {
             style={{
               fontSize: 18,
               lineHeight: 1.6,
-              color: "#5A524A",
+              color: "var(--muted-foreground)",
               maxWidth: 580,
               marginBottom: 32,
             }}
@@ -147,8 +147,8 @@ export function DesktopHero() {
                 gap: 10,
                 padding: "16px 32px",
                 borderRadius: 24,
-                background: "#1C1C1C",
-                color: "white",
+                background: "var(--foreground)",
+                color: "var(--background)",
                 textDecoration: "none",
                 fontSize: 16,
                 fontWeight: 700,
@@ -171,9 +171,9 @@ export function DesktopHero() {
                 gap: 8,
                 padding: "16px 26px",
                 borderRadius: 24,
-                background: "white",
-                color: "#1C1C1C",
-                border: "1px solid rgba(28,28,28,0.1)",
+                background: "var(--card)",
+                color: "var(--foreground)",
+                border: "1px solid var(--border)",
                 fontSize: 15,
                 fontWeight: 600,
                 cursor: "pointer",
@@ -192,29 +192,29 @@ export function DesktopHero() {
               gridTemplateColumns: "repeat(3, 1fr)",
               gap: 16,
               paddingTop: 24,
-              borderTop: "1px solid rgba(28,28,28,0.08)",
+              borderTop: "1px solid var(--border)",
             }}
           >
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                 <Star size={16} fill="#FFB800" stroke="#FFB800" />
-                <span style={{ fontSize: 16, fontWeight: 800, color: "#1C1C1C" }}>4.9 / 5.0</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: "var(--foreground)" }}>4.9 / 5.0</span>
               </div>
-              <p style={{ fontSize: 12, color: "#8B7D6B" }}>+1.500 clientes apaixonados</p>
+              <p style={{ fontSize: 12, color: "var(--muted-foreground)" }}>+1.500 clientes apaixonados</p>
             </div>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
-                <ShieldCheck size={16} color="#2DC653" />
-                <span style={{ fontSize: 15, fontWeight: 800, color: "#1C1C1C" }}>100% Artesanal</span>
+                <span style={{ fontSize: 16 }}>🌿</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: "var(--foreground)" }}>100% Artesanal</span>
               </div>
-              <p style={{ fontSize: 12, color: "#8B7D6B" }}>Zero corantes ou químicos</p>
+              <p style={{ fontSize: 12, color: "var(--muted-foreground)" }}>Zero corantes ou químicos</p>
             </div>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                 <span style={{ fontSize: 16 }}>🛵</span>
-                <span style={{ fontSize: 15, fontWeight: 800, color: "#1C1C1C" }}>~25 min em SP</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: "var(--foreground)" }}>~25 min em SP</span>
               </div>
-              <p style={{ fontSize: 12, color: "#8B7D6B" }}>Embalagem térmica ultra-fria</p>
+              <p style={{ fontSize: 12, color: "var(--muted-foreground)" }}>Embalagem térmica ultra-fria</p>
             </div>
           </div>
         </div>
@@ -223,6 +223,7 @@ export function DesktopHero() {
         <div style={{ position: "relative" }}>
           {/* Card Container */}
           <div
+            className="featured-showcase-card"
             style={{
               background: featured.color,
               borderRadius: 36,

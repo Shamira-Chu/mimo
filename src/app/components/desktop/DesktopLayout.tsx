@@ -13,7 +13,7 @@ import { DesktopFooter } from "./DesktopFooter";
 import { AddressModal } from "../common/AddressModal";
 
 export function DesktopLayout() {
-  const { activeScreen } = useApp();
+  const { activeScreen, searchQuery } = useApp();
 
   return (
     <div
@@ -33,7 +33,7 @@ export function DesktopLayout() {
       <main style={{ flex: 1 }}>
         {activeScreen === "home" && (
           <>
-            <DesktopHero />
+            {!searchQuery && <DesktopHero />}
             <DesktopMenu />
             <DesktopStory />
           </>

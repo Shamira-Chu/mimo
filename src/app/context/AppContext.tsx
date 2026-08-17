@@ -82,6 +82,10 @@ interface AppContextType {
   reorder: (orderId: string) => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
+  searchHistory: string[];
+  addSearchQuery: (q: string) => void;
+  clearSearchHistory: () => void;
+  removeSearchQuery: (q: string) => void;
   activeCategory: Category;
   setActiveCategory: (cat: Category) => void;
   dietaryFilter: DietaryTag | null;
@@ -151,6 +155,39 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<Category>("todos");
   const [dietaryFilter, setDietaryFilter] = useState<DietaryTag | null>(null);
+
+  const [searchHistory, setSearchHistory] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem("mimo_searchHistory");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const addSearchQuery = (q: string) => {
+    const trimmed = q.trim();
+    if (!trimmed) return;
+    setSearchHistory((prev) => {
+      const filtered = prev.filter((item) => item.toLowerCase() !== trimmed.toLowerCase());
+      const next = [trimmed, ...filtered].slice(0, 5);
+      localStorage.setItem("mimo_searchHistory", JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const removeSearchQuery = (q: string) => {
+    setSearchHistory((prev) => {
+      const next = prev.filter((item) => item !== q);
+      localStorage.setItem("mimo_searchHistory", JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const clearSearchHistory = () => {
+    setSearchHistory([]);
+    localStorage.removeItem("mimo_searchHistory");
+  };
 
   // Sync to LocalStorage (storageMode)
   useEffect(() => {
@@ -321,6 +358,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         reorder,
         searchQuery,
         setSearchQuery,
+        searchHistory,
+        addSearchQuery,
+        clearSearchHistory,
+        removeSearchQuery,
         activeCategory,
         setActiveCategory,
         dietaryFilter,

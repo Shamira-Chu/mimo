@@ -10,6 +10,7 @@ import {
   X,
   Sun,
   Moon,
+  History,
 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 
@@ -23,6 +24,10 @@ export function DesktopHeader() {
     setActiveScreen,
     searchQuery,
     setSearchQuery,
+    searchHistory,
+    addSearchQuery,
+    clearSearchHistory,
+    removeSearchQuery,
     isAddressModalOpen,
     setIsAddressModalOpen,
     isDarkMode,
@@ -246,49 +251,160 @@ export function DesktopHeader() {
           </button>
 
           {/* Search Bar */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              background: "var(--muted)",
-              borderRadius: 20,
-              padding: "6px 14px",
-              width: searchOpen ? 220 : 160,
-              transition: "width 0.25s ease",
-            }}
-          >
-            <Search size={15} color="var(--muted-foreground)" />
-            <input
-              type="text"
-              placeholder="Buscar sabor..."
-              value={searchQuery}
-              onFocus={() => setSearchOpen(true)}
-              onBlur={() => !searchQuery && setSearchOpen(false)}
-              onChange={(e) => setSearchQuery(e.target.value)}
+          <div style={{ position: "relative" }}>
+            <div
               style={{
-                background: "transparent",
-                border: "none",
-                outline: "none",
-                fontSize: 13,
-                color: "var(--foreground)",
-                paddingLeft: 8,
-                width: "100%",
-                fontFamily: "'Outfit', sans-serif",
+                display: "flex",
+                alignItems: "center",
+                background: "var(--muted)",
+                borderRadius: 20,
+                padding: "6px 14px",
+                width: searchOpen ? 220 : 160,
+                transition: "width 0.25s ease",
               }}
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                style={{
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  padding: 0,
-                  display: "flex",
+            >
+              <Search size={15} color="var(--muted-foreground)" />
+              <input
+                type="text"
+                placeholder="Buscar sabor..."
+                value={searchQuery}
+                onFocus={() => setSearchOpen(true)}
+                onBlur={() => setSearchOpen(false)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchQuery(val);
+                  if (activeScreen !== "home") {
+                    setActiveScreen("home");
+                  }
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    addSearchQuery(searchQuery);
+                    e.currentTarget.blur();
+                  }
+                }}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  outline: "none",
+                  fontSize: 13,
+                  color: "var(--foreground)",
+                  paddingLeft: 8,
+                  width: "100%",
+                  fontFamily: "'Outfit', sans-serif",
+                }}
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => {
+                    setSearchQuery("");
+                  }}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    padding: 0,
+                    display: "flex",
+                  }}
+                >
+                  <X size={13} color="var(--muted-foreground)" />
+                </button>
+              )}
+            </div>
+
+            {searchOpen && searchHistory.length > 0 && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: "100%",
+                  left: 0,
+                  right: 0,
+                  marginTop: 8,
+                  background: "var(--card)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 16,
+                  boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
+                  padding: "10px 0",
+                  zIndex: 200,
+                  display: "flex",
+                  flexDirection: "column",
+                  minWidth: 220,
+                }}
+                onMouseDown={(e) => e.preventDefault()}
               >
-                <X size={13} color="var(--muted-foreground)" />
-              </button>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "4px 14px 8px",
+                    borderBottom: "1px solid var(--border)",
+                    marginBottom: 4,
+                  }}
+                >
+                  <span style={{ fontSize: 11, fontWeight: 700, color: "var(--muted-foreground)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                    Recentes
+                  </span>
+                  <button
+                    onClick={() => clearSearchHistory()}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      color: "#E91E8C",
+                      fontSize: 10,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                      padding: 0,
+                    }}
+                  >
+                    Limpar
+                  </button>
+                </div>
+                {searchHistory.map((query, index) => (
+                  <div
+                    key={index}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "8px 14px",
+                      cursor: "pointer",
+                      transition: "background 0.2s ease",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = "var(--muted)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                    onClick={() => {
+                      setSearchQuery(query);
+                      if (activeScreen !== "home") {
+                        setActiveScreen("home");
+                      }
+                      addSearchQuery(query);
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, minWidth: 0 }}>
+                      <History size={13} color="var(--muted-foreground)" />
+                      <span style={{ fontSize: 13, color: "var(--foreground)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {query}
+                      </span>
+                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        removeSearchQuery(query);
+                      }}
+                      style={{
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                        padding: "2px",
+                        display: "flex",
+                      }}
+                    >
+                      <X size={12} color="var(--muted-foreground)" />
+                    </button>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
 

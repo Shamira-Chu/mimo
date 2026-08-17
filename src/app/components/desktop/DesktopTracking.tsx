@@ -113,7 +113,81 @@ function WideMapIllustration({ progress }: { progress: number }) {
 
 export function DesktopTracking() {
   const { profile, orderHistory, lastOrder, flavors, setActiveScreen } = useApp();
-  const activeOrder = lastOrder || orderHistory[0];
+  const activeOrder = lastOrder || orderHistory.find((o) => o.status === "em andamento") || null;
+
+  if (!activeOrder) {
+    return (
+      <div
+        style={{
+          padding: "80px 28px 120px",
+          maxWidth: 600,
+          margin: "0 auto",
+          textAlign: "center",
+          fontFamily: "'Outfit', sans-serif",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 24,
+        }}
+      >
+        <div
+          style={{
+            width: 80,
+            height: 80,
+            borderRadius: 40,
+            background: "var(--muted)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "#E91E8C",
+            marginBottom: 8,
+          }}
+        >
+          <Bike size={40} />
+        </div>
+        <h1
+          style={{
+            fontFamily: "'Bricolage Grotesque', sans-serif",
+            fontSize: 32,
+            fontWeight: 800,
+            color: "var(--foreground)",
+            lineHeight: 1.1,
+          }}
+        >
+          Nenhum Pedido em Andamento
+        </h1>
+        <p
+          style={{
+            fontSize: 16,
+            color: "var(--muted-foreground)",
+            lineHeight: 1.6,
+            maxWidth: 440,
+          }}
+        >
+          Você não possui nenhuma entrega ativa no momento. Que tal dar uma olhada nos nossos sabores artesanais frescos e fazer um pedido?
+        </p>
+        <button
+          onClick={() => setActiveScreen("home")}
+          style={{
+            padding: "12px 28px",
+            borderRadius: 24,
+            background: "#E91E8C",
+            color: "white",
+            border: "none",
+            cursor: "pointer",
+            fontSize: 15,
+            fontWeight: 700,
+            transition: "transform 0.2s ease",
+            boxShadow: "0 8px 24px rgba(233,30,140,0.25)",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
+          onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+        >
+          Ver Cardápio Completo
+        </button>
+      </div>
+    );
+  }
 
   const [eta, setEta] = useState(14 * 60 + 20);
   const [courierProgress, setCourierProgress] = useState(0.46);

@@ -47,7 +47,7 @@ export function DesktopMenu() {
             display: "inline-flex",
             alignItems: "center",
             gap: 6,
-            background: "#F0EBE3",
+            background: "var(--muted)",
             padding: "5px 14px",
             borderRadius: 20,
             fontSize: 12,
@@ -66,7 +66,7 @@ export function DesktopMenu() {
             fontFamily: "'Bricolage Grotesque', sans-serif",
             fontSize: 42,
             fontWeight: 800,
-            color: "#1C1C1C",
+            color: "var(--foreground)",
             letterSpacing: "-1.5px",
             lineHeight: 1.1,
             marginBottom: 12,
@@ -77,7 +77,7 @@ export function DesktopMenu() {
         <p
           style={{
             fontSize: 16,
-            color: "#7A6F62",
+            color: "var(--muted-foreground)",
             maxWidth: 620,
             margin: "0 auto",
             lineHeight: 1.6,
@@ -94,11 +94,11 @@ export function DesktopMenu() {
           flexDirection: "column",
           gap: 16,
           marginBottom: 36,
-          background: "white",
+          background: "var(--card)",
           padding: 16,
           borderRadius: 24,
           boxShadow: "0 6px 24px rgba(0,0,0,0.04)",
-          border: "1px solid rgba(28,28,28,0.06)",
+          border: "1px solid var(--border)",
         }}
       >
         {/* Category Tabs */}
@@ -110,8 +110,8 @@ export function DesktopMenu() {
               style={{
                 padding: "10px 20px",
                 borderRadius: 18,
-                background: activeCategory === cat.id ? "#1C1C1C" : "#F0EBE3",
-                color: activeCategory === cat.id ? "white" : "#5A524A",
+                background: activeCategory === cat.id ? "var(--foreground)" : "var(--muted)",
+                color: activeCategory === cat.id ? "var(--background)" : "var(--muted-foreground)",
                 border: "none",
                 cursor: "pointer",
                 fontSize: 14,
@@ -145,11 +145,11 @@ export function DesktopMenu() {
             alignItems: "center",
             gap: 8,
             paddingTop: 12,
-            borderTop: "1px solid rgba(28,28,28,0.06)",
+            borderTop: "1px solid var(--border)",
             flexWrap: "wrap",
           }}
         >
-          <span style={{ fontSize: 12, fontWeight: 600, color: "#8B7D6B", marginRight: 6 }}>
+          <span style={{ fontSize: 12, fontWeight: 600, color: "var(--muted-foreground)", marginRight: 6 }}>
             Filtros dietéticos:
           </span>
           <button
@@ -157,8 +157,8 @@ export function DesktopMenu() {
             style={{
               padding: "6px 14px",
               borderRadius: 14,
-              background: dietaryFilter === null ? "#E91E8C" : "#F0EBE3",
-              color: dietaryFilter === null ? "white" : "#7A6F62",
+              background: dietaryFilter === null ? "#E91E8C" : "var(--muted)",
+              color: dietaryFilter === null ? "white" : "var(--muted-foreground)",
               border: "none",
               cursor: "pointer",
               fontSize: 12,
@@ -174,8 +174,8 @@ export function DesktopMenu() {
               style={{
                 padding: "6px 14px",
                 borderRadius: 14,
-                background: dietaryFilter === opt.id ? "#1C1C1C" : "#F0EBE3",
-                color: dietaryFilter === opt.id ? "white" : "#7A6F62",
+                background: dietaryFilter === opt.id ? "var(--foreground)" : "var(--muted)",
+                color: dietaryFilter === opt.id ? "var(--background)" : "var(--muted-foreground)",
                 border: "none",
                 cursor: "pointer",
                 fontSize: 12,
@@ -206,6 +206,7 @@ export function DesktopMenu() {
           return (
             <div
               key={flavor.id}
+              className="flavor-card"
               style={{
                 background: flavor.color,
                 borderRadius: 30,

@@ -223,6 +223,7 @@ export function MobileHome({
               <button
                 key={flavor.id}
                 onClick={() => onSelectFlavor(flavor.id)}
+                className="flavor-card"
                 style={{
                   background: flavor.color,
                   borderRadius: 22,
